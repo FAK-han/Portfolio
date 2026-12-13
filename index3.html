@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faisal Khan | Azure Cloud &amp; DevOps Engineer</title>
+<meta name="description" content="Faisal Khan: Azure Cloud, DevOps and Security engineer with 4+ years running production Azure for client application teams. AZ-305, AZ-104, AZ-900, ITIL 4.">
+<meta property="og:title" content="Faisal Khan | Azure Cloud & DevOps Engineer">
+<meta property="og:description" content="Landing zones, pipelines, security and operations on Azure. 4+ years. Open to remote, Gulf, Europe and India roles.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#060a13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Faisal Khan","jobTitle":"Azure Cloud & DevOps Engineer","worksFor":{"@type":"Organization","name":"HCLTech"},"address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressCountry":"IN"},"url":"https://fak-han.github.io/Portfolio","sameAs":["https://www.linkedin.com/in/faisal-asif-khan","https://github.com/fak-han"]}
+</script>
+<style>
+:root{
+  --bg:#060a13; --bg2:#0a1020; --panel:#0d1426; --line:#1b2742; --line2:#27385c;
+  --tx:#e6edf8; --mut:#8a99b8; --dim:#5b6a8a;
+  --az:#2f8bff; --az2:#7ab8ff; --ok:#3dff9a; --warn:#ffb020; --bad:#ff5c7a;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);line-height:1.6;font-size:16px;overflow-x:hidden;
+  background-image:
+    radial-gradient(900px 500px at 85% -5%,rgba(47,139,255,.16),transparent 60%),
+    radial-gradient(700px 400px at -5% 30%,rgba(61,255,154,.07),transparent 60%),
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:auto,auto,44px 44px,44px 44px;background-attachment:fixed}
+a{color:var(--az2);text-decoration:none}
+a:hover{color:#fff}
+::selection{background:var(--az);color:#fff}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(47,139,255,.10),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%;transition:opacity .3s}
+main,header,footer{position:relative;z-index:1}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(6,10,19,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{font-family:var(--mono);font-weight:700;color:var(--tx);letter-spacing:-.5px}
+.logo b{color:var(--ok)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--ok);
+  border:1px solid rgba(61,255,154,.35);background:rgba(61,255,154,.06);padding:4px 10px;border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(61,255,154,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,255,154,0)}100%{box-shadow:0 0 0 0 rgba(61,255,154,0)}}
+.ctl{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap}
+.ctl label{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-left:8px}
+.seg{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;color:var(--mut);font:500 12px var(--mono);padding:6px 10px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:#fff;background:rgba(47,139,255,.12)}
+.seg button.on{background:var(--az);color:#fff}
+.kbtn{background:var(--panel);border:1px solid var(--line2);color:var(--mut);font:500 12px var(--mono);padding:6px 10px;border-radius:8px;cursor:pointer}
+.kbtn:hover{color:#fff;border-color:var(--az)}
+kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--mut)}
+
+/* pipeline rail */
+.rail{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:40;display:none}
+.rail ol{list-style:none;position:relative;padding-left:22px}
+.rail ol::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.rail .prog{position:absolute;left:5px;top:6px;width:2px;background:linear-gradient(var(--az),var(--ok));height:0;transition:height .2s}
+.rail li{position:relative;margin:14px 0}
+.rail li::before{content:"";position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);transition:.25s}
+.rail li.done::before{border-color:var(--ok)}
+.rail li.on::before{background:var(--ok);border-color:var(--ok);box-shadow:0 0 12px var(--ok)}
+.rail a{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.rail li.on a,.rail a:hover{color:var(--tx)}
+@media(min-width:1260px){.rail{display:block}}
+
+/* sections */
+section{padding:84px 0 20px}
+.stage{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+.stage .ok{color:var(--ok)}
+.stage::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+h2{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-.02em;margin-bottom:10px}
+.lead{color:var(--mut);max-width:720px;margin-bottom:30px}
+
+/* hero */
+#hero{padding-top:56px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--az2);margin-bottom:14px}
+h1{font-size:clamp(38px,6.4vw,72px);line-height:1.02;letter-spacing:-.035em;margin-bottom:6px}
+h1 .grad{background:linear-gradient(95deg,var(--az2),var(--ok));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(18px,2.4vw,26px);font-weight:500;color:var(--tx);margin:10px 0 14px;min-height:1.4em}
+.tag{color:var(--mut);font-size:18px;max-width:560px;min-height:3.4em;margin-bottom:18px}
+.avail{display:inline-flex;gap:10px;align-items:center;font-family:var(--mono);font-size:13px;color:var(--warn);
+  border-left:2px solid var(--warn);padding:2px 0 2px 12px;margin-bottom:24px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 14px var(--sans);padding:12px 18px;border-radius:10px;border:1px solid var(--line2);color:var(--tx);background:var(--panel);cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:.2s}
+.btn:hover{border-color:var(--az);transform:translateY(-2px);color:#fff}
+.btn.pri{background:linear-gradient(135deg,var(--az),#1b5fd1);border-color:transparent;color:#fff;box-shadow:0 8px 30px -8px rgba(47,139,255,.7)}
+.term{background:#050810;border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(47,139,255,.4)}
+.term-bar{display:flex;gap:7px;align-items:center;padding:10px 14px;background:#0a1020;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--dim)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#2a3550}
+.term-bar i:nth-child(1){background:#ff5c7a}.term-bar i:nth-child(2){background:#ffb020}.term-bar i:nth-child(3){background:#3dff9a}
+.term-bar span{margin-left:8px}
+.term-body{padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.75;min-height:310px}
+.tl .p{color:var(--ok)}
+.tl.o{color:var(--mut)}
+.tl .g{color:var(--ok)} .tl .b{color:var(--az2)}
+.js .tl{opacity:0;transform:translateY(4px);transition:.25s}
+.js .tl.show{opacity:1;transform:none}
+.cur{display:inline-block;width:8px;height:15px;background:var(--ok);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* metrics */
+.grid{display:grid;gap:14px}
+.metrics{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:linear-gradient(180deg,rgba(13,20,38,.95),rgba(10,16,32,.95));border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;position:relative;transition:.3s}
+.card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.metric .n{font:700 40px/1 var(--mono);letter-spacing:-.04em;color:var(--tx)}
+.metric .n small{font-size:20px;color:var(--az2)}
+.metric .l{color:var(--mut);font-size:14px;margin-top:8px}
+.metric .t{position:absolute;right:14px;top:14px;font:11px var(--mono);color:var(--ok)}
+.metric.big{grid-column:span 2}
+@media(max-width:560px){.metric.big{grid-column:span 1}}
+.hot{border-color:rgba(61,255,154,.55)!important;box-shadow:0 0 0 1px rgba(61,255,154,.15),0 16px 40px -20px rgba(61,255,154,.5)}
+.dim{opacity:.38!important;filter:saturate(.5)}
+.hot,.dim{transition:opacity .35s,filter .35s,border-color .35s,box-shadow .35s}
+.creds{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.badge{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);background:var(--panel);padding:10px 14px;border-radius:12px;font-size:14px}
+.badge b{font-family:var(--mono);color:var(--ok)}
+.badge span{color:var(--mut);font-size:13px}
+
+/* patterns */
+.pat{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.pat h3{font-size:18px;margin:4px 0 8px}
+.pat p{color:var(--mut);font-size:14.5px}
+.pat .ic{font:700 12px var(--mono);color:var(--az2);letter-spacing:.1em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font:12px var(--mono);color:var(--az2);border:1px solid var(--line2);background:rgba(47,139,255,.07);padding:3px 9px;border-radius:99px}
+.flow{display:flex;gap:4px;margin:12px 0 4px;align-items:center;font:11px var(--mono)}
+.flow span{padding:4px 8px;border-radius:6px;background:#0a1020;border:1px solid var(--line2);color:var(--mut);animation:stage 6s infinite}
+.flow span:nth-child(1){animation-delay:0s}.flow span:nth-child(3){animation-delay:1.2s}.flow span:nth-child(5){animation-delay:2.4s}.flow span:nth-child(7){animation-delay:3.6s}
+.flow em{color:var(--dim);font-style:normal}
+.flow .gate{border-color:var(--warn);color:var(--warn)}
+@keyframes stage{0%,18%{background:rgba(61,255,154,.18);border-color:var(--ok);color:var(--ok)}30%,100%{}}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:1.6fr .8fr;gap:16px}
+@media(max-width:900px){.arch{grid-template-columns:1fr}}
+.svgbox{background:#050810;border:1px solid var(--line2);border-radius:14px;padding:10px}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:var(--mono);font-size:11px;fill:var(--tx)}
+svg .sm{font-size:9.5px;fill:var(--mut)}
+svg .node rect{fill:#0d1426;stroke:var(--line2);stroke-width:1.2;transition:.2s}
+svg .node{cursor:pointer;outline:none}
+svg .node:hover rect,svg .node:focus rect,svg .node.sel rect{stroke:var(--ok);fill:#10203a}
+svg .hub rect{stroke:var(--az)}
+svg .gov rect{stroke:var(--warn);stroke-dasharray:4 3}
+svg .ln{stroke:var(--line2);stroke-width:1.2;fill:none}
+svg .flowln{stroke:var(--az);stroke-width:1.4;fill:none;stroke-dasharray:4 5;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.info{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:20px;align-self:start;position:sticky;top:90px}
+.info h3{font-size:19px;margin-bottom:8px}
+.info p{color:var(--mut);font-size:14.5px}
+.info .hint{font:12px var(--mono);color:var(--dim);margin-bottom:10px}
+
+/* skills */
+.tiers{display:grid;gap:14px}
+.tier{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:start}
+@media(max-width:700px){.tier{grid-template-columns:1fr}}
+.tier .tn{font:700 13px var(--mono);color:var(--tx)}
+.tier .tn small{display:block;font-weight:400;color:var(--dim);margin-top:3px;line-height:1.4}
+.tier.t1 .tn{color:var(--ok)}.tier.t2 .tn{color:var(--az2)}.tier.t3 .tn{color:var(--warn)}.tier.t4 .tn{color:var(--dim)}
+.tier .chips{margin-top:0}
+.chip.s{color:var(--tx)}
+.chip.hot{border-color:var(--ok)!important;color:var(--ok);background:rgba(61,255,154,.08);box-shadow:none}
+.chip.dim{opacity:.35}
+.tier.t4 .chip{color:var(--mut)}
+
+/* experience */
+.log{position:relative;padding-left:28px}
+.log::before{content:"";position:absolute;left:7px;top:10px;bottom:0;width:2px;background:linear-gradient(var(--az),var(--line))}
+.commit{position:relative;margin-bottom:34px}
+.commit::before{content:"";position:absolute;left:-28px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ok)}
+.commit .hash{font:12px var(--mono);color:var(--warn)}
+.commit h3{font-size:22px;margin:2px 0}
+.commit .meta{color:var(--mut);font:13px var(--mono);margin-bottom:12px}
+.commit ul{list-style:none;display:grid;gap:8px}
+.commit li{padding:10px 14px 10px 36px;position:relative;background:rgba(13,20,38,.7);border:1px solid var(--line);border-radius:10px;font-size:15px;color:#cfd9ee}
+.commit li::before{content:"+";position:absolute;left:14px;font:700 15px var(--mono);color:var(--ok)}
+.commit li b{color:#fff}
+.edu{margin-top:10px;color:var(--mut);font-size:14px}
+
+/* drill */
+.drill{display:grid;grid-template-columns:260px 1fr;gap:16px}
+@media(max-width:800px){.drill{grid-template-columns:1fr}}
+.steps{display:grid;gap:8px;align-content:start}
+.steps button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--mut);padding:11px 13px;border-radius:10px;cursor:pointer;font:500 14px var(--sans);transition:.2s}
+.steps button b{font:700 12px var(--mono);color:var(--dim)}
+.steps button:hover{border-color:var(--az);color:#fff}
+.steps button.on{border-color:var(--ok);color:#fff;background:rgba(61,255,154,.07)}
+.steps button.on b{color:var(--ok)}
+.steps button.pass b::after{content:" ✔";color:var(--ok)}
+.stagebox{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:22px;min-height:300px}
+.stagebox h3{font-size:22px;margin-bottom:8px}
+.stagebox p{color:var(--mut);margin-bottom:12px}
+pre{background:#050810;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font:12.5px/1.65 var(--mono);color:#cfe3ff;margin:10px 0}
+pre .k{color:var(--az2)}pre .c{color:var(--dim)}pre .s{color:var(--ok)}
+.dctl{display:flex;gap:8px;margin-top:14px}
+.dctl .btn{padding:8px 14px;font-size:13px}
+
+/* contact */
+.contact{background:linear-gradient(135deg,rgba(47,139,255,.12),rgba(61,255,154,.06));border:1px solid var(--line2);border-radius:18px;padding:34px}
+.contact h2{margin-bottom:8px}
+.contact .term-body{min-height:0;background:#050810;border:1px solid var(--line);border-radius:12px;margin:18px 0}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+footer{padding:50px 0 60px;color:var(--dim);font:12px var(--mono);text-align:center}
+
+/* palette */
+dialog{background:var(--panel);color:var(--tx);border:1px solid var(--az);border-radius:14px;width:min(560px,92vw);padding:0;margin:12vh auto auto;box-shadow:0 40px 100px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(3,6,12,.7);backdrop-filter:blur(3px)}
+dialog input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line2);color:var(--tx);font:15px var(--mono);padding:16px 18px;outline:none}
+dialog ul{list-style:none;max-height:340px;overflow:auto;padding:6px}
+dialog li{padding:9px 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+dialog li span{font:11px var(--mono);color:var(--dim)}
+dialog li.sel{background:rgba(47,139,255,.16);color:#fff}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:var(--ok);color:#04130b;font:600 13px var(--mono);padding:9px 16px;border-radius:99px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media print{.top,.rail,#glow,.kbtn{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#hero">fak<b>://</b>han</a>
+    <span class="pill"><span class="dot"></span><span id="pillTxt">open to opportunities</span></span>
+    <div class="ctl">
+      <label for="lensSeg">lens</label>
+      <div class="seg" id="lensSeg" role="group" aria-label="Choose a lens">
+        <button data-lens="all" class="on">All</button>
+        <button data-lens="cloud">Cloud</button>
+        <button data-lens="devops">DevOps</button>
+        <button data-lens="security">Security</button>
+        <button data-lens="sre">SRE</button>
+        <button data-lens="infra">Infra</button>
+      </div>
+      <label for="regSeg">region</label>
+      <div class="seg" id="regSeg" role="group" aria-label="Choose a region">
+        <button data-region="any" class="on">Any</button>
+        <button data-region="remote">Remote</button>
+        <button data-region="gulf">Gulf</button>
+        <button data-region="eu">EU</button>
+        <button data-region="india">India</button>
+      </div>
+      <button class="kbtn" id="openPal" aria-label="Open command palette"><kbd>Ctrl</kbd> <kbd>K</kbd></button>
+    </div>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Pipeline navigation">
+  <ol id="railList">
+    <div class="prog" id="prog"></div>
+    <li><a href="#hero">01 commit</a></li>
+    <li><a href="#impact">02 test</a></li>
+    <li><a href="#patterns">03 build</a></li>
+    <li><a href="#skills">04 scan</a></li>
+    <li><a href="#xp">05 deploy</a></li>
+    <li><a href="#drill">06 monitor</a></li>
+    <li><a href="#contact">07 release</a></li>
+  </ol>
+</nav>
+
+<main>
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">// hello, world. i'm</div>
+      <h1>Faisal <span class="grad">Khan</span></h1>
+      <div class="role" id="role">Azure Cloud &amp; DevOps Engineer</div>
+      <p class="tag" id="tagline">Cloud, DevOps, security and operations under one roof: 4+ years shipping and running production Azure for client application teams.</p>
+      <div class="avail"><span>&#9656;</span><span id="avail">Hyderabad, India · open to remote, Gulf, Europe and India roles</span></div>
+      <div class="btns">
+        <a class="btn pri" id="mailBtn" href="mailto:faisalakhan007@gmail.com?subject=Opportunity%20for%20Faisal%20Khan">Start a conversation &rarr;</a>
+        <a class="btn" href="https://www.linkedin.com/in/faisal-asif-khan" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/fak-han" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="term" aria-label="Terminal introduction">
+      <div class="term-bar"><i></i><i></i><i></i><span>faisal@azure-console: ~</span></div>
+      <div class="term-body" id="term">
+        <div class="tl"><span class="p">$</span> whoami</div>
+        <div class="tl o">faisal-khan · azure cloud &amp; devops engineer · <span class="g">4+ yrs</span></div>
+        <div class="tl"><span class="p">$</span> cat credentials.txt</div>
+        <div class="tl o"><span class="g">✔</span> AZ-305  Azure Solutions Architect Expert</div>
+        <div class="tl o"><span class="g">✔</span> AZ-104  Azure Administrator Associate</div>
+        <div class="tl o"><span class="g">✔</span> AZ-900  Azure Fundamentals</div>
+        <div class="tl o"><span class="g">✔</span> ITIL 4  Foundation</div>
+        <div class="tl"><span class="p">$</span> terraform apply</div>
+        <div class="tl o">Plan: <span class="b">landing zones</span>, <span class="b">pipelines</span>, <span class="b">policies</span>, <span class="b">alerts</span>.</div>
+        <div class="tl o"><span class="g">Apply complete!</span> Ready for your next workload. <span class="cur"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="wrap">
+    <div class="stage"><span>02 · test</span><span class="ok">● all checks passed</span></div>
+    <h2>The numbers behind the work</h2>
+    <p class="lead">Measured on real client environments at HCLTech. Switch the lens at the top and the metrics that matter for that role jump to the front.</p>
+    <div class="grid metrics" id="metrics">
+      <div class="card metric" data-t="devops"><span class="t">deploy</span><div class="n"><small>&minus;</small><span class="count" data-to="30">30</span><small>%</small></div><div class="l">Deployment lead time, with YAML pipelines and Terraform</div></div>
+      <div class="card metric" data-t="cloud devops"><span class="t">provision</span><div class="n"><small>&minus;</small><span class="count" data-to="40">40</span><small>%</small></div><div class="l">Provisioning effort through infrastructure as code</div></div>
+      <div class="card metric" data-t="sre"><span class="t">recover</span><div class="n"><small>&minus;</small><span class="count" data-to="25">25</span><small>%</small></div><div class="l">Mean time to resolve across L2/L3 incidents</div></div>
+      <div class="card metric" data-t="sre"><span class="t">detect</span><div class="n"><small>&minus;</small><span class="count" data-to="30">30</span><small>%</small></div><div class="l">Mean time to detect, via tuned Azure Monitor alerts</div></div>
+      <div class="card metric" data-t="security"><span class="t">secure</span><div class="n"><small>&minus;</small><span class="count" data-to="35">35</span><small>%</small></div><div class="l">Vulnerabilities across 10+ environments</div></div>
+      <div class="card metric" data-t="security infra"><span class="t">patch</span><div class="n"><span class="count" data-to="98">98</span><small>%+</small></div><div class="l">Patch compliance across 100+ servers</div></div>
+      <div class="card metric" data-t="cloud"><span class="t">finops</span><div class="n">15<small>&ndash;</small>20<small>%</small></div><div class="l">Cloud cost saved every quarter</div></div>
+      <div class="card metric" data-t="cloud"><span class="t">onboard</span><div class="n"><span class="count" data-to="50">50</span><small>+</small></div><div class="l">Application teams onboarded onto Azure</div></div>
+      <div class="card metric" data-t="cloud infra"><span class="t">serve</span><div class="n"><span class="count" data-to="10000">10,000</span><small>+</small></div><div class="l">Users served by the Azure networks I managed</div></div>
+      <div class="card metric" data-t="sre infra"><span class="t">operate</span><div class="n"><span class="count" data-to="100">100</span><small>+</small></div><div class="l">Incidents handled every month</div></div>
+      <div class="card metric" data-t="devops"><span class="t">automate</span><div class="n"><small>&minus;</small><span class="count" data-to="50">50</span><small>%</small></div><div class="l">Environment setup time with Terraform, Ansible and Bash</div></div>
+    </div>
+    <div class="creds">
+      <div class="badge"><b>AZ-305</b><span>Solutions Architect Expert</span></div>
+      <div class="badge"><b>AZ-104</b><span>Administrator Associate</span></div>
+      <div class="badge"><b>AZ-900</b><span>Azure Fundamentals</span></div>
+      <div class="badge"><b>ITIL 4</b><span>Foundation</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PATTERNS + ARCH -->
+<section id="patterns">
+  <div class="wrap">
+    <div class="stage"><span>03 · build</span><span class="ok">● artifact ready</span></div>
+    <h2>Patterns I ship</h2>
+    <p class="lead">Four builds I have done repeatedly, each one reusable for the next team.</p>
+    <div class="grid pat" id="pat">
+      <div class="card" data-t="cloud security"><div class="ic">PATTERN 01</div><h3>Landing zone, ready on day one</h3><p>Subscriptions, management groups, RBAC, Azure Policy, hub-spoke networking and Private Endpoints, so application teams start on a secure, governed base.</p><div class="chips"><span class="chip">Terraform</span><span class="chip">Azure Policy</span><span class="chip">Private Endpoints</span></div></div>
+      <div class="card" data-t="devops"><div class="ic">PATTERN 02</div><h3>Multi-stage release pipeline</h3><p>Reusable YAML templates, approval gates, self-hosted agent pools and the same code path from Dev to Prod.</p>
+        <div class="flow"><span>Dev</span><em>›</em><span>Test</span><em>›</em><span>UAT</span><em>›</em><span class="gate">Approve</span><em>›</em><span>Prod</span></div>
+        <div class="chips"><span class="chip">Azure DevOps</span><span class="chip">GitHub Actions</span><span class="chip">SonarQube</span></div></div>
+      <div class="card" data-t="sre"><div class="ic">PATTERN 03</div><h3>Observability that earns the page</h3><p>Alerts tuned with KQL, dashboards in Grafana and Log Analytics, and runbooks, so on-call engineers see the real problem first.</p><div class="chips"><span class="chip">Azure Monitor</span><span class="chip">KQL</span><span class="chip">Grafana</span></div></div>
+      <div class="card" data-t="cloud devops security"><div class="ic">PATTERN 04</div><h3>Private AI environments</h3><p>Azure OpenAI and AI Foundry environments stood up with Terraform, private networking and managed identities.</p><div class="chips"><span class="chip">Azure OpenAI</span><span class="chip">AI Foundry</span><span class="chip">Managed Identity</span></div></div>
+    </div>
+
+    <h2 style="margin-top:56px">Click the architecture</h2>
+    <p class="lead">A hub-spoke landing zone, the way I usually lay it out. Tap any block to see what I do there.</p>
+    <div class="arch">
+      <div class="svgbox">
+        <svg viewBox="0 0 900 470" role="img" aria-label="Hub and spoke Azure landing zone architecture">
+          <!-- hierarchy -->
+          <path class="ln" d="M450 46V66M240 66H660M240 66V84M660 66V84"/>
+          <g class="node" tabindex="0" data-k="root"><rect x="350" y="10" width="200" height="36" rx="8"/><text x="450" y="33" text-anchor="middle">Tenant Root Group</text></g>
+          <g class="node" tabindex="0" data-k="platform"><rect x="140" y="84" width="200" height="34" rx="8"/><text x="240" y="106" text-anchor="middle">Platform MG</text></g>
+          <g class="node" tabindex="0" data-k="lz"><rect x="560" y="84" width="200" height="34" rx="8"/><text x="660" y="106" text-anchor="middle">Landing Zones MG</text></g>
+          <!-- hub -->
+          <g class="node hub" tabindex="0" data-k="hub"><rect x="40" y="150" width="400" height="150" rx="12"/><text x="60" y="172">HUB VNet · Connectivity</text></g>
+          <g class="node" tabindex="0" data-k="fw"><rect x="60" y="188" width="110" height="46" rx="8"/><text x="115" y="208" text-anchor="middle">Firewall</text><text class="sm" x="115" y="223" text-anchor="middle">/ NVA</text></g>
+          <g class="node" tabindex="0" data-k="gw"><rect x="185" y="188" width="110" height="46" rx="8"/><text x="240" y="208" text-anchor="middle">VPN / ER</text><text class="sm" x="240" y="223" text-anchor="middle">gateway</text></g>
+          <g class="node" tabindex="0" data-k="dns"><rect x="310" y="188" width="110" height="46" rx="8"/><text x="365" y="208" text-anchor="middle">Private DNS</text><text class="sm" x="365" y="223" text-anchor="middle">zones</text></g>
+          <text class="sm" x="60" y="262">Shared services: bastion, monitoring agents, DNS forwarders</text>
+          <text class="sm" x="60" y="282">All spoke traffic inspected through the hub</text>
+          <!-- spokes -->
+          <g class="node" tabindex="0" data-k="spoke"><rect x="520" y="150" width="82" height="60" rx="8"/><text x="561" y="176" text-anchor="middle">Dev</text><text class="sm" x="561" y="192" text-anchor="middle">spoke</text></g>
+          <g class="node" tabindex="0" data-k="spoke"><rect x="612" y="150" width="82" height="60" rx="8"/><text x="653" y="176" text-anchor="middle">Test</text><text class="sm" x="653" y="192" text-anchor="middle">spoke</text></g>
+          <g class="node" tabindex="0" data-k="spoke"><rect x="704" y="150" width="82" height="60" rx="8"/><text x="745" y="176" text-anchor="middle">UAT</text><text class="sm" x="745" y="192" text-anchor="middle">spoke</text></g>
+          <g class="node" tabindex="0" data-k="spoke"><rect x="796" y="150" width="82" height="60" rx="8"/><text x="837" y="176" text-anchor="middle">Prod</text><text class="sm" x="837" y="192" text-anchor="middle">spoke</text></g>
+          <path class="flowln" d="M440 200H520"/>
+          <path class="ln" d="M660 118V135H837V150M660 135H561V150M660 135H653V150M660 135H745V150"/>
+          <!-- PaaS via PE -->
+          <path class="flowln" d="M561 210V258M653 210V258M745 210V258M837 210V258"/>
+          <g class="node" tabindex="0" data-k="pe"><rect x="520" y="258" width="358" height="34" rx="8"/><text x="699" y="280" text-anchor="middle">Private Endpoints</text></g>
+          <path class="ln" d="M580 292V320M699 292V320M818 292V320"/>
+          <g class="node" tabindex="0" data-k="kv"><rect x="520" y="320" width="120" height="40" rx="8"/><text x="580" y="345" text-anchor="middle">Key Vault</text></g>
+          <g class="node" tabindex="0" data-k="sql"><rect x="650" y="320" width="100" height="40" rx="8"/><text x="700" y="345" text-anchor="middle">Azure SQL</text></g>
+          <g class="node" tabindex="0" data-k="st"><rect x="760" y="320" width="118" height="40" rx="8"/><text x="819" y="345" text-anchor="middle">Storage / ADLS</text></g>
+          <!-- on prem -->
+          <path class="flowln" d="M240 234V330"/>
+          <g class="node" tabindex="0" data-k="onprem"><rect x="140" y="330" width="200" height="40" rx="8"/><text x="240" y="355" text-anchor="middle">On-prem datacenter</text></g>
+          <!-- governance bar -->
+          <g class="node gov" tabindex="0" data-k="gov"><rect x="40" y="395" width="838" height="54" rx="10"/><text x="459" y="418" text-anchor="middle">Governance &amp; observability across everything</text><text class="sm" x="459" y="436" text-anchor="middle">Azure Policy · RBAC / PIM · Defender for Cloud · Azure Monitor · Log Analytics · Cost Management</text></g>
+        </svg>
+      </div>
+      <aside class="info" aria-live="polite">
+        <div class="hint">// selected node</div>
+        <h3 id="infoT">Tap a block</h3>
+        <p id="infoP">Each box is something I have designed, built or operated. Select one to see the details and what I usually own.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="stage"><span>04 · scan</span><span class="ok">● inventory verified</span></div>
+    <h2>Resource inventory</h2>
+    <p class="lead">Grouped by how deep I actually go, because a skills list without levels tells you nothing. Pick a lens to light up what matters.</p>
+    <div class="tiers" id="tiers">
+      <div class="tier t1"><div class="tn">DAILY DRIVER<small>used every week in production</small></div><div class="chips">
+        <span class="chip s" data-t="cloud infra sre">VMs · VNets · NSGs</span><span class="chip s" data-t="cloud">Load Balancer · App Gateway</span><span class="chip s" data-t="cloud devops">App Services · Functions</span>
+        <span class="chip s" data-t="devops cloud">Terraform</span><span class="chip s" data-t="devops cloud">ARM Templates</span><span class="chip s" data-t="devops">Azure DevOps YAML</span><span class="chip s" data-t="devops">GitHub Actions</span>
+        <span class="chip s" data-t="devops sre infra">PowerShell · Azure CLI</span><span class="chip s" data-t="sre">Azure Monitor · Log Analytics</span><span class="chip s" data-t="sre">KQL</span>
+        <span class="chip s" data-t="security">Entra ID · RBAC · PIM</span><span class="chip s" data-t="security">Conditional Access · MFA</span><span class="chip s" data-t="security cloud">Azure Policy</span><span class="chip s" data-t="security">Defender for Cloud</span>
+        <span class="chip s" data-t="security cloud">Key Vault · Managed Identity</span><span class="chip s" data-t="sre infra">ServiceNow · ITIL</span></div></div>
+      <div class="tier t2"><div class="tn">HANDS-ON<small>built and run it, not just read about it</small></div><div class="chips">
+        <span class="chip" data-t="devops sre cloud">AKS</span><span class="chip" data-t="cloud security">Landing Zones</span><span class="chip" data-t="cloud infra">VPN Gateway · ExpressRoute</span><span class="chip" data-t="cloud">Private Endpoints · DNS</span>
+        <span class="chip" data-t="infra cloud">Azure Backup · Site Recovery</span><span class="chip" data-t="sre">Application Insights</span><span class="chip" data-t="sre">Grafana · Datadog · ELK</span><span class="chip" data-t="security sre">Sentinel · SAST/DAST</span>
+        <span class="chip" data-t="infra">Windows Server · Linux · AD · GPO</span><span class="chip" data-t="infra">VMware · Hyper-V</span><span class="chip" data-t="infra">Microsoft 365 · Intune</span><span class="chip" data-t="infra cloud">AVD · Citrix Cloud</span>
+        <span class="chip" data-t="devops">Ansible · Bash</span><span class="chip" data-t="devops cloud">Logic Apps · APIM · Service Bus</span><span class="chip" data-t="cloud">Data Factory</span><span class="chip" data-t="cloud devops">Azure OpenAI · AI Foundry</span>
+        <span class="chip" data-t="devops">SonarQube · Pester</span><span class="chip" data-t="cloud">Cost Management · FinOps</span><span class="chip" data-t="cloud">Azure Migrate</span></div></div>
+      <div class="tier t3"><div class="tn">WORKING KNOWLEDGE<small>productive with it, still growing</small></div><div class="chips">
+        <span class="chip" data-t="devops sre">Python (automation)</span><span class="chip" data-t="devops">Docker</span><span class="chip" data-t="cloud">Databricks (support)</span><span class="chip" data-t="sre">SLO / SLI practice</span></div></div>
+      <div class="tier t4"><div class="tn">BASIC EXPOSURE<small>learning, and honest about it</small></div><div class="chips">
+        <span class="chip" data-t="cloud devops">AWS</span><span class="chip" data-t="devops">Java</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="xp">
+  <div class="wrap">
+    <div class="stage"><span>05 · deploy</span><span class="ok">● in production</span></div>
+    <h2>Commit history</h2>
+    <p class="lead">Read like a git log: newest at the top, impact first.</p>
+    <div class="log">
+      <div class="commit">
+        <div class="hash">commit HEAD · feb 2024 → present</div>
+        <h3>Azure Cloud Engineer · HCLTech</h3>
+        <div class="meta">Hyderabad, India · production Azure for client application teams</div>
+        <ul id="xp1">
+          <li data-t="devops cloud">Cut <b>deployment lead time by 30%</b> and <b>provisioning effort by 40%</b> with Azure DevOps YAML, GitHub Actions, Terraform and ARM pipelines.</li>
+          <li data-t="sre">Brought <b>MTTR down 25%</b> on 24x7 L2/L3 rotations (100+ incidents a month) using KQL, Azure Monitor, Log Analytics and Application Insights under ITIL and ServiceNow.</li>
+          <li data-t="security infra">Reduced <b>vulnerabilities by 35%</b> across 10+ environments and held <b>98%+ patch compliance</b> on 100+ servers with Defender for Cloud, Entra ID, RBAC, PIM and Conditional Access.</li>
+          <li data-t="cloud security">Delivered ready-to-use Azure landing zones for client teams: subscriptions, RBAC, Policy, networking, Private Endpoints and Key Vault wired in from day one.</li>
+          <li data-t="cloud">Saved <b>15 to 20% of cloud spend every quarter</b> through capacity analysis, Azure Policy, tags and budgets, and led Azure Migrate assessments.</li>
+          <li data-t="infra">Kept Windows Server and Linux estates on VMware, Hyper-V and Azure patched and hardened, with hybrid connectivity over VPN Gateway and ExpressRoute.</li>
+          <li data-t="devops infra sre">Automated routine operations with PowerShell, Azure CLI, Runbooks and Logic Apps on managed identities, and ran quarterly Backup and Site Recovery RTO/RPO tests.</li>
+          <li data-t="devops cloud">Ran workloads on AKS (YAML manifests, scaling, cluster upgrades) and set up Azure OpenAI and AI Foundry environments with Terraform and private networking.</li>
+        </ul>
+      </div>
+      <div class="commit">
+        <div class="hash">commit 7e2a · sep 2022 → jan 2024</div>
+        <h3>Azure Cloud Analyst · HCLTech</h3>
+        <div class="meta">Hyderabad, India · onboarding, networking and operations</div>
+        <ul id="xp2">
+          <li data-t="cloud infra">Onboarded <b>50+ application teams</b> and managed Azure networking (VNets, NSGs, Load Balancers, Application Gateway) for <b>10,000+ users</b>.</li>
+          <li data-t="devops">Cut <b>environment setup time by 50%</b> with Terraform (remote state in Azure Storage), Ansible and Bash.</li>
+          <li data-t="sre">Improved <b>MTTD by 30%</b> by tuning Azure Monitor alerts with KQL and writing incident runbooks.</li>
+          <li data-t="security">Raised CIS compliance with Entra ID, RBAC, Azure Policy and Defender for Cloud, and ran access reviews, Conditional Access and MFA.</li>
+          <li data-t="infra">Administered Microsoft 365 and Entra ID users, groups and licensing requests through ServiceNow.</li>
+        </ul>
+      </div>
+      <div class="commit">
+        <div class="hash">commit 0001 · 2018 → 2023</div>
+        <h3>Bachelor of Engineering</h3>
+        <div class="meta">Baba Saheb Naik College Of Engineering Pusad · SGB Amravati University, Maharashtra</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DRILL -->
+<section id="drill">
+  <div class="wrap">
+    <div class="stage"><span>06 · monitor</span><span class="ok">● watching</span></div>
+    <h2>P1 drill: how I run an incident</h2>
+    <p class="lead">Step through a major incident the way I handle it on the 24x7 rota.</p>
+    <div class="drill">
+      <div class="steps" id="steps"></div>
+      <div class="stagebox" id="stagebox" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="stage"><span>07 · release</span><span class="ok">● ready to ship</span></div>
+    <div class="contact">
+      <h2>Let's deploy something together</h2>
+      <p class="lead" style="margin-bottom:0" id="contactLead">Hiring for an Azure cloud, DevOps or security role? I reply fast.</p>
+      <div class="term"><div class="term-body">
+        <div><span style="color:var(--ok)">$</span> az login --user faisal</div>
+        <div style="color:var(--mut)">email&nbsp;&nbsp;&nbsp;<a href="mailto:faisalakhan007@gmail.com" id="emailTxt">faisalakhan007@gmail.com</a></div>
+        <div style="color:var(--mut)">linkedin <a href="https://www.linkedin.com/in/faisal-asif-khan" target="_blank" rel="noopener">linkedin.com/in/faisal-asif-khan</a></div>
+        <div style="color:var(--mut)">github&nbsp;&nbsp;<a href="https://github.com/fak-han" target="_blank" rel="noopener">github.com/fak-han</a></div>
+        <div style="color:var(--ok)">Logged in. Awaiting your message<span class="cur"></span></div>
+      </div></div>
+      <div class="links">
+        <a class="btn pri" id="mailBtn2" href="mailto:faisalakhan007@gmail.com">Email me</a>
+        <button class="btn" id="copyMail">Copy email</button>
+        <button class="btn" id="copyLink">Copy this tailored link</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Hand-built with plain HTML, CSS and JS · no frameworks, no trackers · deploys as one file on GitHub Pages<br>
+  Tip: add <span style="color:var(--az2)">?lens=security&amp;region=gulf</span> to the URL to send a tailored version per job.</div>
+</footer>
+
+<dialog id="pal" aria-label="Command palette">
+  <input id="palIn" placeholder="type a command: lens security, region gulf, go skills ..." autocomplete="off" aria-label="Command">
+  <ul id="palList"></ul>
+</dialog>
+
+<script>
+(function(){
+document.documentElement.classList.replace('no-js','js');
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- data ---------- */
+var LENS={
+ all:{title:'Azure Cloud & DevOps Engineer',tag:'Cloud, DevOps, security and operations under one roof: 4+ years shipping and running production Azure for client application teams.'},
+ cloud:{title:'Azure Cloud Engineer',tag:'I design, build and run Azure landing zones, networks and workloads that stay secure, governed and cost-aware.'},
+ devops:{title:'Azure DevOps Engineer',tag:'I replace manual releases with multi-stage pipelines and Terraform, so every environment deploys the same way, every time.'},
+ security:{title:'Azure Cloud Security Engineer',tag:'Identity, policy and posture first: Entra ID, PIM, Conditional Access, Defender for Cloud and private networking by default.'},
+ sre:{title:'Site Reliability & Cloud Operations Engineer',tag:'I shorten detection and recovery time with sharp alerts, KQL, runbooks and honest post-incident reviews.'},
+ infra:{title:'Azure Hybrid Infrastructure Engineer',tag:'Azure and on-prem under one roof: Windows, Linux, AD, VMware, Hyper-V, backup and DR, patched and hardened.'}
+};
+var REGION={
+ any:{a:'Hyderabad, India · open to remote, Gulf, Europe and India roles',p:'open to opportunities',c:'Hiring for an Azure cloud, DevOps or security role? I reply fast.'},
+ remote:{a:'Hyderabad, India · open to remote roles',p:'open to remote',c:'Building a remote-first platform or cloud team? Let us talk.'},
+ gulf:{a:'Open to relocate: UAE · Qatar · Saudi Arabia · visa sponsorship required',p:'open to relocate: gulf',c:'Hiring in the Gulf? I am ready to relocate with sponsorship.'},
+ eu:{a:'Open to relocate: Europe · work-permit sponsorship required',p:'open to relocate: europe',c:'Hiring in Europe? I am ready to relocate with work-permit sponsorship.'},
+ india:{a:'Based in Hyderabad · open to hybrid and onsite roles across India',p:'open to roles in india',c:'Hiring in India? Hyderabad-based and happy to talk hybrid or onsite.'}
+};
+var NODES={
+ root:['Tenant Root Group','The top of the hierarchy. Everything below inherits policy and access from here, so I keep it clean and minimal.'],
+ platform:['Platform management group','Holds connectivity, identity and management subscriptions: the shared foundation every workload leans on.'],
+ lz:['Landing Zones management group','Where application subscriptions live. Policy guardrails flow down, so teams move fast without breaking governance.'],
+ hub:['Hub VNet','Central connectivity: firewalling, gateways and DNS. I set up peering, routing and shared services here with Terraform.'],
+ fw:['Firewall / NVA','Traffic inspection point between spokes, internet and on-prem. I have worked with ACL and firewall rules beyond NSGs, and with network appliances in Azure.'],
+ gw:['VPN and ExpressRoute gateway','Hybrid connectivity to on-prem datacenters. I have configured both VPN Gateway and ExpressRoute links.'],
+ dns:['Private DNS zones','Name resolution for Private Endpoints and hybrid lookups. DNS is the quiet cause of many outages, so I treat it carefully.'],
+ spoke:['Workload spoke','One spoke per environment (Dev, Test, UAT, Prod), peered to the hub. Deployed through the same multi-stage pipeline each time.'],
+ pe:['Private Endpoints','PaaS services reached over private IPs only, with no public exposure. My default for Key Vault, SQL and Storage.'],
+ kv:['Key Vault','Secrets, keys and certificates, accessed through managed identities instead of stored credentials.'],
+ sql:['Azure SQL Database','Reached over a Private Endpoint, with firewall rules locked down and connectivity tested end to end.'],
+ st:['Storage / ADLS Gen2','Private access, remote Terraform state, backups and data lake landing zones for Data Factory pipelines.'],
+ onprem:['On-prem datacenter','Windows Server, Linux, VMware and Hyper-V estates connected into Azure, patched, hardened and covered by backup and DR.'],
+ gov:['Governance and observability','Azure Policy, RBAC and PIM for control; Defender for Cloud for posture; Azure Monitor and Log Analytics for visibility; Cost Management for FinOps.']
+};
+var STEPS=[
+ {n:'Detect',h:'An alert fires, and it is a real one.',p:'Azure Monitor alerts route through Action Groups to the on-call channel. Thresholds are tuned, so the page means something.',tools:['Azure Monitor','Action Groups','LogicMonitor']},
+ {n:'Triage',h:'Acknowledge, classify, open the bridge.',p:'Log the incident in ServiceNow, set severity, open a major-incident bridge if needed, and tell stakeholders what is known and what is not.',tools:['ServiceNow','ITIL','Teams bridge']},
+ {n:'Diagnose',h:'Ask the logs: what changed, where, since when?',p:'Narrow the blast radius with KQL before touching anything.',tools:['Log Analytics','Application Insights','KQL'],
+  code:'<span class="c">// failed requests per operation, last 30 min</span>\n<span class="k">AppRequests</span>\n| <span class="k">where</span> TimeGenerated &gt; <span class="k">ago</span>(<span class="s">30m</span>)\n| <span class="k">where</span> Success == <span class="s">false</span>\n| <span class="k">summarize</span> failed=<span class="k">count</span>() <span class="k">by</span> <span class="k">bin</span>(TimeGenerated, <span class="s">5m</span>), OperationName\n| <span class="k">order by</span> TimeGenerated <span class="k">desc</span>'},
+ {n:'Mitigate',h:'Restore service first, perfect later.',p:'Roll back the release, scale out, fail over or fix the config. Every change is recorded, and production is never touched blind.',tools:['Azure DevOps','Terraform / ARM','Backup & ASR']},
+ {n:'Communicate',h:'Short updates on a steady rhythm.',p:'Customers, vendors and leadership get plain-language updates until closure. Silence is what makes incidents feel bigger.',tools:['Status updates','Vendor calls','Handover notes']},
+ {n:'Learn',h:'RCA, runbook, alert tuning.',p:'Root cause goes into a problem record, the runbook is updated and the alert is tuned. This loop is behind my MTTR and MTTD gains.',tools:['Problem record','Runbooks','Alert tuning']}
+];
+
+/* ---------- state ---------- */
+var state={lens:'all',region:'any'};
+var q=new URLSearchParams(location.search);
+if(LENS[q.get('lens')]) state.lens=q.get('lens');
+if(REGION[q.get('region')]) state.region=q.get('region');
+
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('show')},1800)}
+
+function typeSwap(el,text){
+  if(reduce){el.textContent=text;return}
+  clearTimeout(el._t);var i=0;el.textContent='';
+  (function step(){el.textContent=text.slice(0,++i);if(i<text.length)el._t=setTimeout(step,14)})();
+}
+
+function applyState(push){
+  var L=LENS[state.lens],R=REGION[state.region];
+  typeSwap($('#role'),L.title);
+  $('#tagline').textContent=L.tag;
+  $('#avail').textContent=R.a; $('#pillTxt').textContent=R.p; $('#contactLead').textContent=R.c;
+  $$('#lensSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.lens===state.lens)});
+  $$('#regSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.region===state.region)});
+  var subj=encodeURIComponent('Opportunity: '+L.title+' (Faisal Khan)');
+  ['mailBtn','mailBtn2'].forEach(function(id){$('#'+id).href='mailto:faisalakhan007@gmail.com?subject='+subj});
+  $$('[data-t]').forEach(function(el){
+    el.classList.remove('hot','dim');
+    if(state.lens==='all') return;
+    var on=el.dataset.t.split(' ').indexOf(state.lens)>-1;
+    el.classList.add(on?'hot':'dim');
+    el.style.order=on?0:1;
+  });
+  if(state.lens==='all') $$('[data-t]').forEach(function(el){el.style.order=''});
+  /* keep list items in readable order, only reorder grids */
+  $$('.commit li,.chip').forEach(function(el){el.style.order=''});
+  if(push){
+    var u=new URL(location.href);
+    state.lens==='all'?u.searchParams.delete('lens'):u.searchParams.set('lens',state.lens);
+    state.region==='any'?u.searchParams.delete('region'):u.searchParams.set('region',state.region);
+    try{history.replaceState(null,'',u)}catch(e){}
+  }
+}
+$('#lensSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.lens=b.dataset.lens;applyState(true)});
+$('#regSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.region=b.dataset.region;applyState(true)});
+
+/* ---------- terminal ---------- */
+(function(){
+  var lines=$$('#term .tl');
+  if(reduce){lines.forEach(function(l){l.classList.add('show')});return}
+  lines.forEach(function(l,i){setTimeout(function(){l.classList.add('show')},350+i*380)});
+})();
+
+/* ---------- counters + reveal ---------- */
+function fmt(n){return n>=1000?n.toLocaleString('en-US'):String(n)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  var el=e.target;el.classList.add('in');io.unobserve(el);
+  $$('.count',el).forEach(function(c){
+    var to=+c.dataset.to;if(reduce){c.textContent=fmt(to);return}
+    var t0=performance.now(),d=1100;
+    (function f(t){var p=Math.min(1,(t-t0)/d),v=Math.round(to*(1-Math.pow(1-p,3)));c.textContent=fmt(v);if(p<1)requestAnimationFrame(f)})(t0);
+  });
+})},{threshold:.15});
+$$('section .card, .commit, .badge, .info, .svgbox, .stagebox, .steps, .contact').forEach(function(el){el.classList.add('rv');io.observe(el)});
+
+/* ---------- rail scroll-spy ---------- */
+var secs=$$('main section'),links=$$('#railList li'),prog=$('#prog');
+function spy(){
+  var y=window.scrollY+window.innerHeight*.35,idx=0;
+  secs.forEach(function(s,i){if(s.offsetTop<=y)idx=i});
+  links.forEach(function(li,i){li.classList.toggle('on',i===idx);li.classList.toggle('done',i<idx)});
+  var h=$('#railList').offsetHeight-12;
+  prog.style.height=Math.max(0,(links[idx].offsetTop-6+(idx===links.length-1?12:0)))+'px';
+}
+window.addEventListener('scroll',spy,{passive:true});spy();
+
+/* ---------- glow ---------- */
+if(window.matchMedia('(pointer:fine)').matches&&!reduce){
+  var g=$('#glow');window.addEventListener('pointermove',function(e){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'},{passive:true});
+}
+
+/* ---------- architecture ---------- */
+function pick(g){
+  var k=g.dataset.k,d=NODES[k];if(!d)return;
+  $$('svg .node').forEach(function(n){n.classList.remove('sel')});g.classList.add('sel');
+  $('#infoT').textContent=d[0];$('#infoP').textContent=d[1];
+}
+$$('svg .node').forEach(function(g){
+  g.addEventListener('click',function(){pick(g)});
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g)}});
+});
+
+/* ---------- drill ---------- */
+var cur=0,auto=null;
+function renderDrill(){
+  $('#steps').innerHTML=STEPS.map(function(s,i){return '<button data-i="'+i+'" class="'+(i===cur?'on ':'')+(i<cur?'pass':'')+'"><b>0'+(i+1)+'</b>'+s.n+'</button>'}).join('');
+  var s=STEPS[cur];
+  $('#stagebox').innerHTML='<div class="mono" style="color:var(--ok);font-size:12px;margin-bottom:6px">STEP 0'+(cur+1)+' / 0'+STEPS.length+'</div><h3>'+s.h+'</h3><p>'+s.p+'</p>'+(s.code?'<pre>'+s.code+'</pre>':'')+'<div class="chips">'+s.tools.map(function(t){return '<span class="chip">'+t+'</span>'}).join('')+'</div><div class="dctl"><button class="btn" id="dPrev">&larr; Back</button><button class="btn pri" id="dNext">'+(cur===STEPS.length-1?'Restart':'Next &rarr;')+'</button><button class="btn" id="dAuto">'+(auto?'Pause':'Auto-play')+'</button></div>';
+  $('#dPrev').onclick=function(){cur=Math.max(0,cur-1);renderDrill()};
+  $('#dNext').onclick=function(){cur=cur===STEPS.length-1?0:cur+1;renderDrill()};
+  $('#dAuto').onclick=function(){
+    if(auto){clearInterval(auto);auto=null}else{auto=setInterval(function(){cur=(cur+1)%STEPS.length;renderDrill()},3200)}
+    renderDrill();
+  };
+}
+$('#steps').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;renderDrill()});
+renderDrill();
+
+/* ---------- copy ---------- */
+function copy(t,m){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(m)},function(){toast('Copy failed')})}
+  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(m)}catch(e){toast('Copy failed')}a.remove()}
+}
+$('#copyMail').onclick=function(){copy('faisalakhan007@gmail.com','Email copied')};
+$('#copyLink').onclick=function(){copy(location.href,'Tailored link copied')};
+
+/* ---------- command palette ---------- */
+var pal=$('#pal'),palIn=$('#palIn'),palList=$('#palList'),cmds=[],sel=0;
+function build(){
+  cmds=[];
+  [['hero','Top'],['impact','Impact numbers'],['patterns','Patterns and architecture'],['skills','Skills inventory'],['xp','Experience'],['drill','P1 incident drill'],['contact','Contact']].forEach(function(s){cmds.push({t:'go '+s[1],k:'navigate',f:function(){location.hash=s[0]}})});
+  Object.keys(LENS).forEach(function(k){cmds.push({t:'lens '+k,k:'set lens',f:function(){state.lens=k;applyState(true)}})});
+  Object.keys(REGION).forEach(function(k){cmds.push({t:'region '+k,k:'set region',f:function(){state.region=k;applyState(true)}})});
+  cmds.push({t:'copy tailored link',k:'action',f:function(){copy(location.href,'Tailored link copied')}});
+  cmds.push({t:'copy email',k:'action',f:function(){copy('faisalakhan007@gmail.com','Email copied')}});
+}
+function draw(){
+  var v=palIn.value.toLowerCase().trim(),list=cmds.filter(function(c){return c.t.toLowerCase().indexOf(v)>-1});
+  if(sel>=list.length)sel=0;
+  palList.innerHTML=list.map(function(c,i){return '<li class="'+(i===sel?'sel':'')+'" data-i="'+cmds.indexOf(c)+'">'+c.t+'<span>'+c.k+'</span></li>'}).join('')||'<li>no match</li>';
+  palList._list=list;
+}
+function openPal(){build();sel=0;palIn.value='';draw();if(pal.showModal)pal.showModal();else pal.setAttribute('open','');palIn.focus()}
+function run(c){if(!c)return;if(pal.close)pal.close();c.f()}
+$('#openPal').onclick=openPal;
+window.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.open?pal.close():openPal()}});
+palIn.addEventListener('input',function(){sel=0;draw()});
+palIn.addEventListener('keydown',function(e){
+  var n=(palList._list||[]).length;
+  if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%n;draw()}
+  else if(e.key==='ArrowUp'){e.preventDefault();sel=(sel-1+n)%n;draw()}
+  else if(e.key==='Enter'){e.preventDefault();run((palList._list||[])[sel])}
+});
+palList.addEventListener('click',function(e){var li=e.target.closest('li');if(!li||li.dataset.i===undefined)return;run(cmds[+li.dataset.i])});
+pal.addEventListener('click',function(e){if(e.target===pal)pal.close()});
+
+applyState(false);
+})();
+</script>
+</body>
+</html>
